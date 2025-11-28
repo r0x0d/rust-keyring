@@ -1,0 +1,77 @@
+--- keyring-3.6.3/Cargo.toml	1970-01-01T00:00:01+00:00
++++ keyring-3.6.3/Cargo.toml	2025-11-28T17:35:26.891576+00:00
+@@ -54,7 +54,7 @@
+ ]
+ 
+ [features]
+-apple-native = ["dep:security-framework"]
++apple-native = []
+ async-io = ["zbus?/async-io"]
+ async-secret-service = [
+     "dep:secret-service",
+@@ -84,8 +84,6 @@
+     "openssl?/vendored",
+ ]
+ windows-native = [
+-    "dep:windows-sys",
+-    "dep:byteorder",
+ ]
+ 
+ [lib]
+@@ -144,22 +142,6 @@
+ [dev-dependencies.whoami]
+ version = "1.5"
+ 
+-[target.'cfg(target_os = "freebsd")'.dependencies.dbus-secret-service]
+-version = "4.0.1"
+-optional = true
+-
+-[target.'cfg(target_os = "freebsd")'.dependencies.secret-service]
+-version = "4"
+-optional = true
+-
+-[target.'cfg(target_os = "freebsd")'.dependencies.zbus]
+-version = "4"
+-optional = true
+-
+-[target.'cfg(target_os = "ios")'.dependencies.security-framework]
+-version = "2"
+-optional = true
+-
+ [target.'cfg(target_os = "linux")'.dependencies.dbus-secret-service]
+ version = "4.0.0-rc.2"
+ optional = true
+@@ -177,33 +159,3 @@
+ version = "4"
+ optional = true
+ 
+-[target.'cfg(target_os = "macos")'.dependencies.security-framework]
+-version = "3"
+-optional = true
+-
+-[target.'cfg(target_os = "openbsd")'.dependencies.dbus-secret-service]
+-version = "4.0.0-rc.1"
+-optional = true
+-
+-[target.'cfg(target_os = "openbsd")'.dependencies.secret-service]
+-version = "4"
+-optional = true
+-
+-[target.'cfg(target_os = "openbsd")'.dependencies.zbus]
+-version = "4"
+-optional = true
+-
+-[target.'cfg(target_os = "windows")'.dependencies.byteorder]
+-version = "1.2"
+-optional = true
+-
+-[target.'cfg(target_os = "windows")'.dependencies.windows-sys]
+-version = "0.60"
+-features = [
+-    "Win32_Foundation",
+-    "Win32_Security_Credentials",
+-]
+-optional = true
+-
+-[target.'cfg(target_os = "windows")'.dependencies.zeroize]
+-version = "1.8.1"
